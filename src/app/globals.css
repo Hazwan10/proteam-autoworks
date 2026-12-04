@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Colours come from the ProTeam logo: navy ground, red mark, grey shadow.
+   Red is for the main action and errors. Amber marks work in progress. */
+@theme {
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --color-navy: #0b0e26;
+  --color-navy-raised: #181c33;
+  --color-steel: #eef0f4;
+  --color-line: #cfd3de;
+  --color-field: #777e94;
+  --color-muted: #555b70;
+  --color-on-navy: #c3c7d6;
+  --color-red: #b5182b;
+  --color-red-dark: #8f1020;
+  --color-amber: #ffc247;
+  --color-amber-soft: #ffeecb;
+  --color-green: #13633f;
+  --color-green-soft: #dcf1e6;
+  /* Marks and badges, then controls, then panels. */
+  --radius-xs: 6px;
+  --radius-sm: 14px;
+  --radius-lg: 24px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-white text-navy antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  h1, h2 {
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+  a[href], button, select, summary, label[for], input[type="radio"], input[type="checkbox"], input[type="date"] {
+    cursor: pointer;
+  }
+  :disabled, :disabled + label {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-red);
+    outline-offset: 2px;
+  }
+  .on-navy :focus-visible {
+    outline-color: var(--color-amber);
+  }
+}
+
+@utility wrap {
+  width: min(100% - 3rem, 80rem);
+  margin-inline: auto;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center rounded-sm px-6 text-center font-medium transition-colors duration-150 active:translate-y-px disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply bg-red text-white hover:bg-red-dark;
+}
+@utility btn-secondary {
+  @apply border border-field bg-white text-navy hover:border-navy hover:bg-steel;
+}
+@utility btn-on-navy {
+  @apply border border-on-navy text-white hover:bg-white hover:text-navy;
+}
+
+/* Glass is for the floating header and the hero panel only. The navy tint keeps
+   white text readable over any photo or a white page. */
+@utility glass {
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background-color: rgb(11 14 38 / 0.82);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 12px 32px -12px rgb(11 14 38 / 0.45);
+  backdrop-filter: blur(18px) saturate(160%);
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--color-navy);
+    backdrop-filter: none;
+  }
+}
+
+@utility field {
+  @apply block min-h-12 w-full rounded-sm border border-field bg-white px-4 text-base text-navy hover:border-navy aria-invalid:border-2 aria-invalid:border-red;
+}
+
+@utility text-link {
+  @apply font-medium underline decoration-field underline-offset-4 hover:decoration-current hover:decoration-2;
+}
+
+/* The hero settles once on load. Nothing fades in, so the first paint is complete. */
+@keyframes hero-photo-in {
+  from { transform: scale(1.07); }
+}
+@keyframes hero-panel-in {
+  from { transform: translateY(28px); }
+}
+.hero-photo-in {
+  animation: hero-photo-in 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-panel-in {
+  animation: hero-panel-in 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

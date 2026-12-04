@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 34 1352 260" role="img" aria-label="ProTeam">
+<path d="M144 79h160q24 0 17 24l-42 150q-9 34-40 34H88q-24 0-17-24l42-150q9-34 31-34z" fill="#aeafb3"/>
+<path d="M104 41h160q24 0 17 24l-42 148q-9 34-40 34H48q-24 0-17-24l42-148q9-34 31-34z" fill="#a10a1d"/>
+<path d="M144 79h133l-38 134q-9 34-40 34H74l39-134q9-34 31-34z" fill="#c22d3d"/>
+<g fill="none" stroke="#fff" stroke-width="25"><path d="M397 254V98h52a41 41 0 0 1 0 84h-52M528 254V98h52a41 41 0 0 1 0 84h-52M820 98h123M882 98v156M1059 98h-88v144h88M971 170h80"/><circle cx="721" cy="170" r="72"/></g>
+<path fill="#fff" d="M551 180h34l56 74h-34zM1062 254l68-168h24l68 168h-28l-18-45h-70l-17 45zM1115 186h52l-25-64zM1216 254V86h20l55 84 55-84h20v168h-26V134l-49 72-49-72v120z"/>
+</svg>
